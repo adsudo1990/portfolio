@@ -69,8 +69,7 @@ const I18N_DICT = {
   'pf.sub.h3': { es: 'Piezas y conceptos', en: 'Pieces &amp; concepts' },
 
   'pf.soon.badge': { es: 'Próximamente', en: 'Coming soon' },
-  'pf.soon.title': { es: 'Piezas gráficas &amp; arquigrafía', en: 'Print pieces &amp; architectural graphics' },
-  'pf.soon.desc': { es: 'Trabajo impreso real: cartelería, señalética y gráfica de punto de venta. Estoy subiendo las fotos a mi Behance.', en: 'Real printed work: signage and point-of-sale graphics. I’m uploading the photos to my Behance.' },
+  'proj.arquigrafia': { es: 'Corpóreos, vinilos y stands 3D.', en: '3D signage, vinyl graphics and booth design.' },
   'pf.slot.title': { es: 'Nuevo proyecto', en: 'New project' },
   'pf.slot.desc': { es: 'Estoy eligiendo qué trabajo sumar acá.', en: 'I’m choosing which piece to add here.' },
 
