@@ -120,6 +120,7 @@ ul{ margin:0; padding:0; list-style:none; }
 .portfolio-sub{ margin:56px 0 24px; }
 .portfolio-sub .skill-tag{ margin-bottom:2px; }
 .grid-cards--behance{ margin-top:0; }
+.section-head + .portfolio-sub{ margin-top:0; }
 
 /* ---------- scroll reveal ---------- */
 .reveal{

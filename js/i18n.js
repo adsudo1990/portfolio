@@ -69,6 +69,7 @@ const I18N_DICT = {
   'pf.sub.h3': { es: 'Piezas y conceptos', en: 'Pieces &amp; concepts' },
 
   'pf.soon.badge': { es: 'Próximamente', en: 'Coming soon' },
+  'pf.web.tag': { es: 'Sitios propios', en: 'My own sites' },
   'proj.arquigrafia': { es: 'Corpóreos, vinilos y stands 3D.', en: '3D signage, vinyl graphics and booth design.' },
   'pf.slot.title': { es: 'Nuevo proyecto', en: 'New project' },
   'pf.slot.desc': { es: 'Estoy eligiendo qué trabajo sumar acá.', en: 'I’m choosing which piece to add here.' },
