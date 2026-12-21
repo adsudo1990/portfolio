@@ -257,9 +257,12 @@
     );
     cards.forEach((card) => {
       card.parentElement.style.perspective = '1200px';
+      // en mobile un panel más alto que la pantalla no se inclina (quedaba
+      // desplazado y dejaba huecos vacíos): solo sube y aparece
+      const tall = window.innerWidth <= 900 && card.offsetHeight > window.innerHeight * 1.2;
       gsap.fromTo(
         card,
-        { rotateX: 20, y: 90, opacity: 0.25, transformOrigin: '50% 100%' },
+        { rotateX: tall ? 0 : 20, y: tall ? 40 : 90, opacity: 0.25, transformOrigin: '50% 100%' },
         {
           rotateX: 0,
           y: 0,

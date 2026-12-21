@@ -1107,11 +1107,17 @@ html.galaxy-active .statement-text{
   .wrap{ padding:0 20px; }
   .grid-cards{ grid-template-columns:1fr; }
   .dock{ left:12px; right:12px; transform:none; width:calc(100% - 24px); justify-content:space-between; overflow-x:auto; }
-  .dock-item{ padding:10px 12px; font-size:.72rem; }
+  .dock{ gap:0; padding:6px; scrollbar-width:none; }
+  .dock::-webkit-scrollbar{ display:none; }
+  .dock-item{ flex:0 0 auto; padding:10px 6px; font-size:.7rem; white-space:nowrap; }
+  .dock-cta{ margin-left:0; padding:10px 8px; }
   .footer{ padding-bottom:110px; }
   html.galaxy-active .section:not(#skills) > .wrap,
   html.galaxy-active .page-header > .wrap{
     padding:36px 20px;
     border-radius:var(--radius-md);
   }
+}
+@media (max-width: 359px){
+  .dock-item[data-section="inicio"]{ display:none; }
 }

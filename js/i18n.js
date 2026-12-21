@@ -69,6 +69,12 @@ const I18N_DICT = {
   'pf.sub.h3': { es: 'Piezas y conceptos', en: 'Pieces &amp; concepts' },
 
   'pf.soon.badge': { es: 'Próximamente', en: 'Coming soon' },
+  'ed.tag': { es: 'Formación', en: 'Education' },
+  'ed.h3': { es: 'Mis estudios', en: 'My studies' },
+  'ed.1.title': { es: 'Diseñador UX/UI', en: 'UX/UI Designer' },
+  'ed.1.school': { es: 'CoderHouse — curso intensivo, 96 h', en: 'CoderHouse — intensive course, 96 h' },
+  'ed.2.title': { es: 'Creativo Publicitario', en: 'Advertising Creative' },
+  'ed.3.title': { es: 'Diseñador Gráfico', en: 'Graphic Designer' },
   'pf.web.tag': { es: 'Sitios propios', en: 'My own sites' },
   'proj.arquigrafia': { es: 'Corpóreos, vinilos y stands 3D.', en: '3D signage, vinyl graphics and booth design.' },
   'pf.slot.title': { es: 'Nuevo proyecto', en: 'New project' },
