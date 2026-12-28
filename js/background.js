@@ -12,7 +12,8 @@
 // Es progresivo como el anterior: con ?motion=off o en tema claro no se
 // dibuja nada y el sitio queda con los fondos sólidos de siempre (reglas
 // .galaxy-active en css/style.css — el nombre quedó de la versión galaxia).
-// Con "reducir movimiento" se muestra un cuadro fijo, sin animación.
+// Con "reducir movimiento" la onda de luz sigue (las piezas no se desplazan,
+// solo cambian de tono), pero a media velocidad.
 (function () {
   const canvas = document.getElementById('galaxyCanvas');
   if (!canvas) return;
@@ -32,6 +33,7 @@
 
   const video = document.createElement('video');
   video.muted = true;
+  if (reduce) video.defaultPlaybackRate = video.playbackRate = 0.5;
   video.loop = true;
   video.playsInline = true;
   video.preload = 'auto';
@@ -134,7 +136,7 @@
 
   function sync() {
     const active = !document.hidden && !isLight();
-    if (active && !reduce && !reelVisible && window.scrollY < fadeEnd) video.play().catch(() => {});
+    if (active && !reelVisible && window.scrollY < fadeEnd) video.play().catch(() => {});
     else video.pause();
     if (active && !raf) raf = requestAnimationFrame(tick);
     else if (!active && raf) { cancelAnimationFrame(raf); raf = null; }
@@ -158,7 +160,7 @@
   // en la página y el celular no da abasto), queda el último cuadro dibujado
   // en vez de apagar todo el fondo de golpe
   video.addEventListener('error', () => { if (!drewOnce) stop(); });
-  video.addEventListener('pause', () => { if (!document.hidden && !isLight() && window.scrollY < fadeEnd && !reduce && !reelVisible) setTimeout(sync, 400); });
+  video.addEventListener('pause', () => { if (!document.hidden && !isLight() && window.scrollY < fadeEnd && !reelVisible) setTimeout(sync, 400); });
   window.addEventListener('scroll', sync, { passive: true });
   window.addEventListener('load', () => { measure(); dirty = true; });
   document.addEventListener('visibilitychange', sync);

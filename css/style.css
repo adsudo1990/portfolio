@@ -958,7 +958,7 @@ ul{ margin:0; padding:0; list-style:none; }
    legibilidad general. Los botones, el dock y el reverso de la tarjeta de
    Skills quedan sin sombra — ahí el texto ya va sobre un fondo sólido de
    color (no sobre el campo de partículas) y la sombra los ensuciaba */
-html.galaxy-active .site-content{ text-shadow:0 1px 3px rgba(0,0,0,.55); }
+html.galaxy-active .site-content{ text-shadow:0 1px 2px rgba(5,8,12,.9), 0 2px 12px rgba(5,8,12,.95), 0 0 28px rgba(5,8,12,.75); }
 html.galaxy-active .btn,
 html.galaxy-active .dock,
 html.galaxy-active .skills-visual-back-text{ text-shadow:none; }
