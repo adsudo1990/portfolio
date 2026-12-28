@@ -14,7 +14,7 @@
 // clase quedó de la versión anterior, pero ahora activa este fondo).
 (function () {
   const canvas = document.getElementById('galaxyCanvas');
-  if (!canvas || typeof THREE === 'undefined') return;
+  if (!canvas) return;
 
   const params = new URLSearchParams(location.search);
   const animationsEnabled = params.get('motion') !== 'off';
@@ -23,6 +23,186 @@
   const root = document.documentElement;
   const isLight = () => root.getAttribute('data-theme') === 'light';
   const clamp01 = (n) => Math.min(Math.max(n, 0), 1);
+
+  /* ---- respaldo sin WebGL: si Three.js no cargó, si el navegador no abre
+     un contexto WebGL (aceleración por hardware apagada, GPU bloqueada por
+     Chrome después de un cuelgue, equipos viejos) o si el contexto se pierde
+     en el medio, antes el fondo desaparecía y quedaban las secciones con
+     fondo sólido. Ahora se dibuja la misma malla de olas en un canvas 2D:
+     misma cámara, mismas olas, mismos colores y la misma dispersión con el
+     mouse, con algo menos de puntos para que no pese. ---- */
+  function run2DFallback() {
+    const old = document.getElementById('galaxyCanvas');
+    if (!old) return;
+    // un canvas que ya pidió WebGL no puede pasar a 2D: se cambia por uno nuevo
+    const cv = old.cloneNode(false);
+    old.replaceWith(cv);
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    const COLS = 104;
+    const ROWS = 74;
+    const W = 34;
+    const D = 46;
+    const AMP = 1.5;
+    const TAN = Math.tan((60 * Math.PI) / 180 / 2);
+    const cam = [0, 1.5, 6.5];
+    const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const fwd = norm([0 - cam[0], 0.2 - cam[1], -14 - cam[2]]);
+    const right = norm(cross(fwd, [0, 1, 0]));
+    const up = cross(right, fwd);
+
+    const n = COLS * ROWS;
+    const base = new Float32Array(n * 2);
+    for (let iz = 0; iz < ROWS; iz++) {
+      for (let ix = 0; ix < COLS; ix++) {
+        const i = iz * COLS + ix;
+        base[i * 2] = (ix / (COLS - 1) - 0.5) * W;
+        base[i * 2 + 1] = -(iz / (ROWS - 1)) * D + 3;
+      }
+    }
+
+    // un punto redondo y difuso por tono (valle oscuro → cresta brillante)
+    const deep = [12, 26, 46];
+    const mid = [53, 220, 198];
+    const peak = [200, 255, 246];
+    const BUCKETS = 16;
+    const sprites = [];
+    for (let b = 0; b < BUCKETS; b++) {
+      const tone = b / (BUCKETS - 1);
+      const from = tone < 0.5 ? deep : mid;
+      const to = tone < 0.5 ? mid : peak;
+      const k = tone < 0.5 ? tone * 2 : (tone - 0.5) * 2;
+      const c = from.map((v, j) => Math.round(v + (to[j] - v) * k));
+      const s = document.createElement('canvas');
+      s.width = s.height = 32;
+      const sx = s.getContext('2d');
+      const g = sx.createRadialGradient(16, 16, 0, 16, 16, 16);
+      g.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},1)`);
+      g.addColorStop(0.35, `rgba(${c[0]},${c[1]},${c[2]},.85)`);
+      g.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+      sx.fillStyle = g;
+      sx.fillRect(0, 0, 32, 32);
+      sprites.push(s);
+    }
+
+    let vw = 0;
+    let vh = 0;
+    function resize2D() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      cv.width = Math.round(vw * dpr);
+      cv.height = Math.round(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize2D();
+    window.addEventListener('resize', resize2D);
+
+    let mx = -2;
+    let my = -2;
+    window.addEventListener('mousemove', (e) => {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+    document.addEventListener('mouseleave', () => { mx = -2; my = -2; });
+
+    const RADIUS = 4.5;
+    const PUSH = 2.3;
+    let raf2 = null;
+    let last = performance.now();
+    let elapsed = 0;
+
+    function frame(now) {
+      elapsed += Math.min((now - last) / 1000, 0.1);
+      last = now;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const t = elapsed + (max > 0 ? clamp01(window.scrollY / max) : 0) * 6;
+
+      // mouse → punto del piso (plano y=0)
+      let hx = null;
+      let hz = null;
+      if (mx > -1.5) {
+        const aspect = vw / vh;
+        const dx = fwd[0] + right[0] * mx * TAN * aspect + up[0] * my * TAN;
+        const dy = fwd[1] + right[1] * mx * TAN * aspect + up[1] * my * TAN;
+        const dz = fwd[2] + right[2] * mx * TAN * aspect + up[2] * my * TAN;
+        if (dy < 0) {
+          const k = -cam[1] / dy;
+          hx = cam[0] + dx * k;
+          hz = cam[2] + dz * k;
+        }
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, vw, vh);
+      ctx.globalCompositeOperation = 'lighter';
+      const focal = vh / 2 / TAN;
+      const half = vh / 2;
+
+      for (let i = 0; i < n; i++) {
+        const x = base[i * 2];
+        const z = base[i * 2 + 1];
+        const y =
+          Math.sin(x * 0.35 + t * 0.42) * 0.7 +
+          Math.sin(z * 0.22 - t * 0.55) * 0.5 +
+          Math.sin((x + z) * 0.16 + t * 0.25) * 0.25;
+        let px = x;
+        let pz = z;
+        if (hx !== null) {
+          const ddx = x - hx;
+          const ddz = z - hz;
+          const d = Math.sqrt(ddx * ddx + ddz * ddz);
+          if (d < RADIUS && d > 0.0001) {
+            const fo = 1 - d / RADIUS;
+            const push = fo * fo * PUSH;
+            px += (ddx / d) * push;
+            pz += (ddz / d) * push;
+          }
+        }
+        const ox = px - cam[0];
+        const oy = y - cam[1];
+        const oz = pz - cam[2];
+        const zc = ox * fwd[0] + oy * fwd[1] + oz * fwd[2];
+        if (zc < 0.1) continue;
+        const sx = vw / 2 + ((ox * right[0] + oy * right[1] + oz * right[2]) * focal) / zc;
+        const sy = vh / 2 - ((ox * up[0] + oy * up[1] + oz * up[2]) * focal) / zc;
+        const size = (0.11 * half) / zc;
+        if (sx < -size || sx > vw + size || sy < -size || sy > vh + size) continue;
+        const tone = clamp01((y + AMP) / (AMP * 2));
+        ctx.drawImage(sprites[Math.round(tone * (BUCKETS - 1))], sx - size / 2, sy - size / 2, size, size);
+      }
+      raf2 = requestAnimationFrame(frame);
+    }
+
+    function start2D() {
+      if (isLight()) return;
+      cv.hidden = false;
+      root.classList.add('galaxy-active');
+      if (!raf2) { last = performance.now(); raf2 = requestAnimationFrame(frame); }
+    }
+    function stop2D() {
+      if (raf2) { cancelAnimationFrame(raf2); raf2 = null; }
+      cv.hidden = true;
+      root.classList.remove('galaxy-active');
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (raf2) { cancelAnimationFrame(raf2); raf2 = null; } }
+      else start2D();
+    });
+    new MutationObserver(() => (isLight() ? stop2D() : start2D())).observe(root, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    start2D();
+  }
+
+  if (typeof THREE === 'undefined') {
+    run2DFallback();
+    initCardReveals();
+    return;
+  }
 
   /* ---- escena ---- */
   const scene = new THREE.Scene();
@@ -37,7 +217,10 @@
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   } catch (e) {
-    return; // sin WebGL disponible, se queda con el fondo sólido de siempre
+    // sin WebGL disponible: misma malla dibujada en 2D (ver run2DFallback)
+    run2DFallback();
+    initCardReveals();
+    return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -211,13 +394,24 @@
     raf = requestAnimationFrame(tick);
   }
 
+  // si la GPU pierde el contexto (cuelgue del driver, Chrome que bloquea
+  // WebGL para el sitio), se pasa al dibujo 2D en vez de quedar en negro
+  let contextLost = false;
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    contextLost = true;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    run2DFallback();
+  });
+
   function start() {
-    if (isLight() || !animationsEnabled) return;
+    if (contextLost || isLight() || !animationsEnabled) return;
     canvas.hidden = false;
     root.classList.add('galaxy-active');
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function stop() {
+    if (contextLost) return;
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     canvas.hidden = true;
     root.classList.remove('galaxy-active');
