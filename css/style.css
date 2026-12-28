@@ -1102,6 +1102,25 @@ html.galaxy-active .statement-text{
     border-radius:var(--radius-md);
   }
 }
+/* en celular los paneles de vidrio no desenfocan lo de atrás: con el fondo
+   animado, el backdrop-filter se recalcula en cada cuadro y en Android
+   (sumado al reel de Sobre mí y al tilt 3D de GSAP) rompía el render.
+   Un fondo casi opaco se ve igual de bien sobre la trama */
+@media (max-width: 900px), (pointer: coarse){
+  html.galaxy-active .section:not(#skills) > .wrap,
+  html.galaxy-active .page-header > .wrap{
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    background:rgba(23, 28, 35, .9);
+  }
+  html.galaxy-active .dock,
+  html.galaxy-active .theme-toggle,
+  html.galaxy-active .lang-toggle{
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    background:var(--dock-bg);
+  }
+}
 @media (max-width: 359px){
   .dock-item[data-section="inicio"]{ display:none; }
 }

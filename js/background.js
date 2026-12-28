@@ -2,7 +2,7 @@
 // Fondo de trama de "Y" isométricas en loop. Reemplaza a la malla de olas en
 // Three.js: ahora es un solo video chico (tile de 512 px, loop de 8 s) que se
 // dibuja repetido en un canvas fijo con createPattern. El patrón acompaña al
-// scroll (se mueve con la página) y se apaga con un degradado (mask-image)
+// scroll (se mueve con la página) y se apaga con un degradado (dibujado en el mismo canvas)
 // que empieza en la sección de trabajos (#portfolio): arriba se ve entero y
 // a partir de ahí se desvanece hasta dejar el fondo liso del sitio.
 //
@@ -57,8 +57,11 @@
   }
 
   let dirty = true;
+  // en celular el canvas va a 1x: el tile igual sale nítido y pinta 4 veces
+  // menos píxeles por cuadro
+  const lowPower = window.matchMedia('(pointer: coarse), (max-width: 900px)').matches;
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
     measure();
@@ -67,6 +70,8 @@
 
   let lastTime = -1;
   let lastScroll = -1;
+  let drewOnce = false;
+  let cleared = false;
   function draw() {
     if (video.readyState < 2 || !canvas.clientWidth) return;
     const y = window.scrollY;
@@ -75,24 +80,40 @@
     lastTime = video.currentTime;
     lastScroll = y;
 
-    // degradado: entero hasta el inicio de #portfolio, se apaga en FADE_VH
-    const a = Math.round(fadeStart - y);
-    const b = Math.round(fadeEnd - y);
-    const mask = `linear-gradient(to bottom, #000 ${a}px, transparent ${b}px)`;
-    canvas.style.webkitMaskImage = mask;
-    canvas.style.maskImage = mask;
-    if (b <= 0) return; // ya se apagó del todo: no hace falta dibujar
+    const k = canvas.width / canvas.clientWidth;
+    const a = (fadeStart - y) * k;   // desde acá empieza a apagarse
+    const b = (fadeEnd - y) * k;     // acá ya no se ve
+    if (b <= 0) {
+      // ya se apagó del todo: se limpia una vez y no se dibuja más
+      if (!cleared) { ctx.clearRect(0, 0, canvas.width, canvas.height); cleared = true; }
+      return;
+    }
+    cleared = false;
 
     const pat = ctx.createPattern(video, 'repeat');
     if (!pat) return;
-    const k = canvas.width / canvas.clientWidth;
     const s = (TILE_CSS * k) / (video.videoWidth || 512);
     // el patrón sube con la página, como si estuviera pegado al contenido
     const ty = -((y * k) % (TILE_CSS * k));
     pat.setTransform(new DOMMatrix().translateSelf(0, ty).scaleSelf(s, s));
+    ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = pat;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // el degradado se dibuja adentro del canvas (antes era un mask-image
+    // que se cambiaba en cada scroll: en Android eso obligaba a repintar
+    // toda la capa y las de vidrio de encima)
+    if (a < canvas.height) {
+      const g = ctx.createLinearGradient(0, a, 0, b);
+      g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    drewOnce = true;
   }
 
   let raf = null;
@@ -102,9 +123,18 @@
   }
 
   // el video solo corre mientras la trama se ve (arriba del final del degradado)
+  // en celular, mientras se ve el reel de Sobre mí la trama queda quieta en
+  // su último cuadro: así hay un solo video decodificándose a la vez
+  let reelVisible = false;
+  const reel = document.querySelector('.about-media-video');
+  if (reel && lowPower) {
+    const reelIo = new IntersectionObserver((e) => { reelVisible = e[0].isIntersecting; sync(); });
+    reelIo.observe(reel);
+  }
+
   function sync() {
     const active = !document.hidden && !isLight();
-    if (active && !reduce && window.scrollY < fadeEnd) video.play().catch(() => {});
+    if (active && !reduce && !reelVisible && window.scrollY < fadeEnd) video.play().catch(() => {});
     else video.pause();
     if (active && !raf) raf = requestAnimationFrame(tick);
     else if (!active && raf) { cancelAnimationFrame(raf); raf = null; }
@@ -124,7 +154,11 @@
   }
 
   video.addEventListener('loadeddata', () => { dirty = true; sync(); });
-  video.addEventListener('error', stop);
+  // si el navegador corta el video (por ejemplo cuando arranca otro video
+  // en la página y el celular no da abasto), queda el último cuadro dibujado
+  // en vez de apagar todo el fondo de golpe
+  video.addEventListener('error', () => { if (!drewOnce) stop(); });
+  video.addEventListener('pause', () => { if (!document.hidden && !isLight() && window.scrollY < fadeEnd && !reduce && !reelVisible) setTimeout(sync, 400); });
   window.addEventListener('scroll', sync, { passive: true });
   window.addEventListener('load', () => { measure(); dirty = true; });
   document.addEventListener('visibilitychange', sync);
