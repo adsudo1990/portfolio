@@ -146,7 +146,7 @@ const I18N_DICT = {
   'co.form.note': { es: 'Te abre el mail con el mensaje ya escrito. Acá no se guarda nada.', en: 'This opens your mail app with the message already written. Nothing is stored here.' },
 
   'co.side.tag': { es: 'Directo', en: 'Direct' },
-  'co.avail': { es: 'Listo para trabajar <span class="accent-text">con vos</span> · Híbrido en CABA o 100% remoto', en: 'Ready to work <span class="accent-text">with you</span> · Hybrid in Buenos Aires or 100% remote' },
+  'co.avail': { es: 'Aguardo tu mensaje, traigamos las ideas a la realidad', en: 'Looking forward to your message, let’s bring ideas to life' },
 
   'ct2.text': { es: 'Creemos algo juntos.', en: 'Let’s create something together.' },
 
