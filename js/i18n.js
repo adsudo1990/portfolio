@@ -73,6 +73,7 @@ const I18N_DICT = {
   'ed.h3': { es: 'Mis estudios', en: 'My studies' },
   'ed.1.title': { es: 'Diseñador UX/UI', en: 'UX/UI Designer' },
   'ed.1.school': { es: 'CoderHouse — curso intensivo, 96 h', en: 'CoderHouse — intensive course, 96 h' },
+  'ed.up.school': { es: 'Universidad de Palermo — título universitario', en: 'Universidad de Palermo — university degree' },
   'ed.2.title': { es: 'Creativo Publicitario', en: 'Advertising Creative' },
   'ed.3.title': { es: 'Diseñador Gráfico', en: 'Graphic Designer' },
   'pf.web.tag': { es: 'Sitios propios', en: 'My own sites' },
