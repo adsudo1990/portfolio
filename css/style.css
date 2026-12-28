@@ -926,13 +926,13 @@ ul{ margin:0; padding:0; list-style:none; }
 .dock-cta:hover{ background:var(--accent-ink); color:var(--on-accent); }
 
 /* ===================================================================
-   FONDO 3D (Three.js) — ver js/background.js. Se llamaba "galaxy" en la
-   versión anterior (campo de partículas en espiral); ahora es una malla de
-   olas, pero se dejó el nombre de la clase/id para no tocar el resto del
-   CSS de acá abajo, que no depende de qué se dibuje adentro del canvas.
+   FONDO ANIMADO — ver js/background.js. Se llamaba "galaxy" en la primera
+   versión (partículas en espiral), después fue una malla de olas en
+   Three.js y ahora es una trama de Y isométricas en video, pero se dejó el
+   nombre de la clase/id para no tocar el resto del CSS de acá abajo, que no
+   depende de qué se dibuje adentro del canvas.
    La clase .galaxy-active la agrega/saca ese script en <html>, solo cuando
-   Three.js cargó bien, el tema está en oscuro y las animaciones no están
-   apagadas (?motion=off). Sin esa clase el sitio se ve exactamente igual
+   el tema está en oscuro y las animaciones no están apagadas (?motion=off). Sin esa clase el sitio se ve exactamente igual
    que antes (fondos sólidos normales) — es progresivo, nunca un requisito.
    =================================================================== */
 #galaxyCanvas{
@@ -943,31 +943,15 @@ ul{ margin:0; padding:0; list-style:none; }
   width:100%;
   height:100%;
   pointer-events:none;
-  /* el fondo lo pinta el CSS, no WebGL: el renderer limpia en transparente,
-     así que este color se ve entre las partículas y oscurece todo el campo
-     para que el texto de las secciones se lea mejor */
-  background:#141414;
-  /* desenfoque leve: suaviza los puntos en un brillo tipo "bloom" barato
-     (sin post-procesado real) y ayuda a que el patrón de olas no compita
-     con el texto. El scale(1.06) tapa los bordes que el blur deja translúcidos */
-  filter:blur(1.6px);
-  transform:scale(1.06);
-  will-change:transform;
+  /* sin color propio: entre las piezas de la trama se ve el --bg del body,
+     y debajo del degradado (mask-image, lo maneja js/background.js) queda
+     el fondo liso del sitio */
 }
 /* un selector por ID le gana en especificidad al [hidden] del navegador
    (display:none) — mismo caso que .about-more[hidden] más arriba */
 #galaxyCanvas[hidden]{ display:none; }
-/* velo tenue entre la galaxia y el contenido: baja el contraste del fondo
-   sin tener que apagar la galaxia. Va en z-index 1, entre el canvas (0) y
-   el contenido (2) */
-html.galaxy-active body::after{
-  content:'';
-  position:fixed;
-  inset:0;
-  z-index:1;
-  background:rgba(20, 20, 20, .5); /* #141414 al 50% */
-  pointer-events:none;
-}
+/* la trama ya es oscura y de bajo contraste, así que no lleva el velo
+   que tenía la malla de olas encima */
 .site-content{ position:relative; z-index:2; }
 
 /* sombra tenue en el texto: lo despega del campo de partículas y mejora la
