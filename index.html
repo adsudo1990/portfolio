@@ -7,7 +7,7 @@
      tema por defecto medio segundo); sin nada guardado se queda en oscuro,
      que es la identidad original del sitio */
   try {
-    if (localStorage.getItem('theme') === 'light') {
+    if (localStorage.getItem('theme') !== 'dark') {
       document.documentElement.setAttribute('data-theme', 'light');
     }
   } catch (e) {}
@@ -32,8 +32,8 @@
      por WhatsApp, LinkedIn, etc. La imagen es assets/img/og-cover.png,
      1200x630, generada con el mismo look del hero. -->
 <meta property="og:type" content="profile">
-<meta property="og:site_name" content="Sergio Visgarra — Portfolio">
-<meta property="og:title" content="Sergio Visgarra — Diseñador Digital">
+<meta property="og:site_name" content="Sergio Visgarra - Portfolio">
+<meta property="og:title" content="Sergio Visgarra - Diseñador Digital">
 <meta property="og:description" content="Diseño gráfico, web, UX/UI y 3D, con IA generativa en el día a día. Disponible para nuevos proyectos.">
 <meta property="og:image" content="https://adsudo1990.github.io/portfolio/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
 <meta property="og:url" content="https://adsudo1990.github.io/portfolio/">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sergio Visgarra — Diseñador Digital">
+<meta name="twitter:title" content="Sergio Visgarra - Diseñador Digital">
 <meta name="twitter:description" content="Diseño gráfico, web, UX/UI y 3D, con IA generativa en el flujo de trabajo diario.">
 <meta name="twitter:image" content="https://adsudo1990.github.io/portfolio/assets/img/og-cover.png">
 
@@ -68,7 +68,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Crete+Round&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=45">
+<link rel="stylesheet" href="css/style.css?v=71">
 <noscript><style>.reveal{ opacity:1 !important; transform:none !important; }</style></noscript>
 </head>
 <body>
@@ -93,118 +93,113 @@
 <header class="hero" id="inicio">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-inner reveal-group">
-    <div class="hero-split reveal-group">
-      <p class="eyebrow reveal hero-eyebrow" data-i18n="h.eyebrow">Diseñador Digital</p>
-      <h1 class="hero-name hero-name--first reveal">Sergio</h1>
-
-      <div class="hero-photo reveal">
-        <img src="assets/img/sergio.png" alt="Sergio Visgarra">
+    <div class="hero-grid">
+      <div class="hero-text reveal-group">
+        <div class="hero-id reveal">
+          <img class="hero-avatar" src="assets/img/sergio-foto.jpg?v=2" alt="Foto de Sergio Visgarra" width="88" height="88">
+          <p class="hero-place" data-i18n="h.place">Buenos Aires, Argentina<br>Listo para trabajar <span class="accent-text">con vos</span></p>
+        </div>
+        <h1 class="hero-name reveal">Sergio Visgarra</h1>
+        <p class="hero-role reveal" data-i18n="h.eyebrow">Diseñador Digital</p>
+        <p class="hero-meta reveal" data-i18n="h.claim"><strong class="accent-text">Diseño gráfico, web y video</strong> para que tu marca se entienda a primera vista.</p>
+        <div class="hero-cta reveal">
+          <a href="#portfolio" class="btn btn-primary" data-i18n="h.cta.portfolio">Ver portfolio</a>
+          <a href="#contacto" class="btn btn-outline" data-i18n="h.cta.contact">Contactar</a>
+          <a href="https://sergio-cv.sergio-visgarra.workers.dev/cv" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="h.cta.cv">Descargar CV (.pdf)</a>
+        </div>
       </div>
-
-      <h1 class="hero-name hero-name--last reveal">Visgarra</h1>
-      <p class="hero-place reveal">Buenos Aires, Argentina</p>
-    </div>
-    <p class="hero-meta reveal" data-i18n="h.meta">Listo para trabajar <span class="accent-text">con vos</span></p>
-    <div class="hero-cta reveal">
-      <a href="#portfolio" class="btn btn-primary" data-i18n="h.cta.portfolio">Ver portfolio</a>
-      <a href="#contacto" class="btn btn-outline" data-i18n="h.cta.contact">Contactar</a>
-      <a href="https://sergio-cv.sergio-visgarra.workers.dev/cv" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="h.cta.cv">Descargar CV (.pdf)</a>
     </div>
   </div>
 </header>
 
 <!-- ============ SKILLS ============ -->
-<section class="section" id="skills">
+<section class="section areas" id="skills">
   <div class="wrap">
-    <div class="reveal-group">
-      <p class="eyebrow reveal" data-i18n="sk.eyebrow">/ Lo que hago</p>
-      <h2 class="h2 reveal" data-i18n="sk.h2">Áreas <span class="accent-text">de trabajo</span></h2>
-      <p class="lead reveal" data-i18n="sk.lead">Hace 14 años empecé en el mundo del diseño. Me gusta tomar un concepto y comunicarlo de distintas maneras creativas.</p>
+    <div class="areas-head">
+      <h2 class="h2" data-i18n="sk.h2">Áreas <span class="accent-text">de trabajo</span></h2>
+      <p class="areas-count"><span id="areaNow">01</span> / 06</p>
     </div>
-
-    <div class="skills-layout">
-    <div class="skills-grid">
-      <article class="skill-card">
-        <p class="skill-tag" data-i18n="sk1.tag">Punto de venta &amp; comunicación</p>
-        <h3 data-i18n="sk1.title">01. Diseño Gráfico</h3>
-        <p data-i18n="sk1.desc">Piezas para punto de venta y comunicación de marca: folletería, stickers, cartelería y arquigrafía.</p>
-        <ul class="tool-list">
-          <li>Adobe Photoshop</li><li>Adobe Illustrator</li>
-        </ul>
-      </article>
-
-      <article class="skill-card">
-        <p class="skill-tag" data-i18n="sk2.tag">Landings &amp; sitios</p>
-        <h3 data-i18n="sk2.title">02. Diseño Web</h3>
-        <p data-i18n="sk2.desc">Sitios y landing pages responsive, catálogos y link-in-bio listos para publicar.</p>
-        <ul class="tool-list">
-          <li>WordPress</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>JavaScript (básico)</li><li>PHP (básico)</li><li>Sublime Text</li><li>VS Code</li>
-        </ul>
-      </article>
-
-      <article class="skill-card">
-        <p class="skill-tag" data-i18n="sk3.tag">Prototipado</p>
-        <h3>03. UX / UI</h3>
-        <p data-i18n="sk3.desc">Dashboards y prototipos funcionales de apps, pensados desde el flujo real de uso.</p>
-        <ul class="tool-list">
-          <li>Figma</li>
-        </ul>
-      </article>
-
-      <article class="skill-card">
-        <p class="skill-tag" data-i18n="sk4.tag">Montaje para retail</p>
-        <h3 data-i18n="sk4.title">04. Edición de Video</h3>
-        <p data-i18n="sk4.desc">Crear piezas animadas con un gancho creativo en movimiento. Piezas audiovisuales para destacar.</p>
-        <ul class="tool-list">
-          <li>After Effects</li><li>Premiere</li><li>CapCut</li><li>Cinema 4D</li><li>Blender</li>
-        </ul>
-      </article>
-
-      <article class="skill-card">
-        <p class="skill-tag" data-i18n="sk5.tag">Flujo diario</p>
-        <h3 data-i18n="sk5.title">05. IA Generativa / Vibecoding</h3>
-        <p data-i18n="sk5.desc">Utilizo la IA para la creación de videos, imágenes, conceptos o herramientas a medida para el cliente.</p>
-        <ul class="tool-list">
-          <li>Claude</li><li>ChatGPT</li><li>Nano Banana</li><li>Google Flow</li>
-        </ul>
-      </article>
-
-      <article class="skill-card skill-card--hobby">
-        <p class="skill-tag" data-i18n="sk6.tag">Proyecto personal</p>
-        <h3><span data-i18n="sk6.title">06. Diseño 3D</span> <span class="tag-hobby">Hobby</span></h3>
-        <p data-i18n="sk6.desc">Modelado y texturizado de personajes, como exploración personal e ingresando de manera autodidacta.</p>
-        <ul class="tool-list">
-          <li>ZBrush</li><li>Substance Painter</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="skills-visual">
-      <div class="skills-visual-inner" id="skillsFlipCard">
-        <div class="skills-visual-face skills-visual-front">
-          <div class="skills-visual-mosaic" aria-hidden="true">
-            <img src="assets/img/waldo.jpg" alt="">
-            <img src="assets/img/icondigital.jpg" alt="">
-            <img src="assets/img/behance-puma.jpg" alt="">
-            <img src="assets/img/tiapote.jpg" alt="">
-            <img src="assets/img/feriasrauch.jpg" alt="">
-            <img src="assets/img/behance-irishbakers.jpg" alt="">
-          </div>
-          <div class="skills-visual-overlay">
-            <span class="logo-badge" aria-hidden="true">
-              <img src="assets/favicon.png" alt="">
-            </span>
-            <p class="skills-visual-name">Sergio Visgarra</p>
-            <p class="skills-visual-role" data-i18n="sk.visual.role">Diseñador Gráfico &amp; Web</p>
-          </div>
+    <div class="areas-list">
+      <div class="area is-open is-shown">
+        <h3 class="area-head"><button type="button" aria-expanded="true" aria-controls="area1"><span class="area-num">01</span><span data-i18n="a1.name">Diseño gráfico</span><span class="area-chev" aria-hidden="true"></span></button></h3>
+        <div class="area-panel" id="area1">
+          <p data-i18n="sk1.desc">Piezas para punto de venta y comunicación de marca: folletería, stickers, cartelería y arquigrafía.</p>
+          <ul class="tool-list"><li>Photoshop</li><li>Illustrator</li></ul>
+          <a class="area-work" href="https://www.behance.net/gallery/179624189/_socialmedia" target="_blank" rel="noopener">
+            <img src="assets/img/behance-socialmedia.jpg" alt="Kawasaki, SYM y UnoMotos: Campaña gráfica y piezas para redes">
+            <span class="area-work-name" data-i18n="a1.work">Kawasaki, SYM y UnoMotos</span>
+            <span class="area-work-desc" data-i18n="a1.kind">Campaña gráfica y piezas para redes</span>
+            <span class="area-cta" data-i18n="a.cta">Ver proyectos</span>
+          </a>
         </div>
-        <a href="#contacto" class="skills-visual-face skills-visual-back">
-          <span class="skills-visual-back-text" data-i18n="sk.visual.back">Trabajemos juntos</span>
-          <span class="skills-visual-back-arrow" aria-hidden="true">↓</span>
-        </a>
+      </div>
+      <div class="area">
+        <h3 class="area-head"><button type="button" aria-expanded="false" aria-controls="area2"><span class="area-num">02</span><span data-i18n="a2.name">Diseño web</span><span class="area-chev" aria-hidden="true"></span></button></h3>
+        <div class="area-panel" id="area2">
+          <p data-i18n="sk2.desc">Sitios y landing pages responsive, catálogos y link-in-bio listos para publicar.</p>
+          <ul class="tool-list"><li>WordPress</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>JavaScript (básico)</li><li>PHP (básico)</li></ul>
+          <a class="area-work" href="https://adsudo1990.github.io/waldo-catalogo/" target="_blank" rel="noopener">
+            <img src="assets/img/waldo.jpg" alt="Waldo Deco: Catálogo digital con pedidos por WhatsApp" loading="lazy">
+            <span class="area-work-name" data-i18n="a2.work">Waldo Deco</span>
+            <span class="area-work-desc" data-i18n="a2.kind">Catálogo digital con pedidos por WhatsApp</span>
+            <span class="area-cta" data-i18n="a.cta">Ver proyectos</span>
+          </a>
+        </div>
+      </div>
+      <div class="area">
+        <h3 class="area-head"><button type="button" aria-expanded="false" aria-controls="area3"><span class="area-num">03</span><span data-i18n="a3.name">Motion y video</span><span class="area-chev" aria-hidden="true"></span></button></h3>
+        <div class="area-panel" id="area3">
+          <p data-i18n="sk4.desc">Crear piezas animadas con un gancho creativo en movimiento. Piezas audiovisuales para destacar.</p>
+          <ul class="tool-list"><li>After Effects</li><li>Premiere</li><li>CapCut</li></ul>
+          <a class="area-work" href="https://www.behance.net/gallery/144928817/Videos_variosae" target="_blank" rel="noopener">
+            <img src="assets/img/behance-videos.jpg" alt="Reel de edición: Motion, cortes y color" loading="lazy">
+            <span class="area-work-name" data-i18n="a3.work">Reel de edición</span>
+            <span class="area-work-desc" data-i18n="a3.kind">Motion, cortes y color</span>
+            <span class="area-cta" data-i18n="a.cta">Ver proyectos</span>
+          </a>
+        </div>
+      </div>
+      <div class="area">
+        <h3 class="area-head"><button type="button" aria-expanded="false" aria-controls="area4"><span class="area-num">04</span><span data-i18n="a4.name">UX / UI</span><span class="area-chev" aria-hidden="true"></span></button></h3>
+        <div class="area-panel" id="area4">
+          <p data-i18n="sk3.desc">Dashboards y prototipos funcionales de apps, pensados desde el flujo real de uso.</p>
+          <ul class="tool-list"><li>Figma</li></ul>
+          <a class="area-work" href="https://www.behance.net/gallery/91902907/Puma-Home_" target="_blank" rel="noopener">
+            <img src="assets/img/behance-puma.jpg" alt="Puma Home: Concepto de e-commerce" loading="lazy">
+            <span class="area-work-name" data-i18n="a4.work">Puma Home</span>
+            <span class="area-work-desc" data-i18n="a4.kind">Concepto de e-commerce</span>
+            <span class="area-cta" data-i18n="a.cta">Ver proyectos</span>
+          </a>
+        </div>
+      </div>
+      <div class="area">
+        <h3 class="area-head"><button type="button" aria-expanded="false" aria-controls="area5"><span class="area-num">05</span><span data-i18n="a5.name">IA y vibecoding</span><span class="area-chev" aria-hidden="true"></span></button></h3>
+        <div class="area-panel" id="area5">
+          <p data-i18n="sk5.desc">Utilizo la IA para la creación de videos, imágenes, conceptos o herramientas a medida para el cliente.</p>
+          <ul class="tool-list"><li>Claude</li><li>ChatGPT</li><li>Nano Banana</li><li>Google Flow</li></ul>
+          <a class="area-work" href="https://adsudo1990.github.io/id-agenda/" target="_blank" rel="noopener">
+            <img src="assets/img/idagenda.jpg" alt="Mesa de Contenido: Panel de gestión para un estudio" loading="lazy">
+            <span class="area-work-name" data-i18n="a5.work">Mesa de Contenido</span>
+            <span class="area-work-desc" data-i18n="a5.kind">Panel de gestión para un estudio</span>
+            <span class="area-cta" data-i18n="a.cta">Ver proyectos</span>
+          </a>
+        </div>
+      </div>
+      <div class="area">
+        <h3 class="area-head"><button type="button" aria-expanded="false" aria-controls="area6"><span class="area-num">06</span><span data-i18n="a6.name">Diseño 3D</span><span class="area-chev" aria-hidden="true"></span></button></h3>
+        <div class="area-panel" id="area6">
+          <p data-i18n="sk6.desc">Modelado y texturizado de personajes, como exploración personal e ingresando de manera autodidacta.</p>
+          <ul class="tool-list"><li>Blender</li><li>Cinema 4D</li><li>ZBrush</li><li>Substance Painter</li></ul>
+          <a class="area-work" href="https://www.behance.net/gallery/135656613/Electric_A" target="_blank" rel="noopener">
+            <img src="assets/img/behance-electric.jpg" alt="Electric_A: Tipografía e iluminación 3D" loading="lazy">
+            <span class="area-work-name" data-i18n="a6.work">Electric_A</span>
+            <span class="area-work-desc" data-i18n="a6.kind">Tipografía e iluminación 3D</span>
+            <span class="area-cta" data-i18n="a.cta">Ver proyectos</span>
+          </a>
+        </div>
       </div>
     </div>
-    </div>
+    <p class="lead areas-lead" data-i18n="sk.lead">Hace 14 años empecé en el mundo del diseño. Me gusta tomar un concepto y comunicarlo de distintas maneras creativas.</p>
   </div>
 </section>
 
@@ -222,7 +217,7 @@
       <p class="eyebrow reveal" data-i18n="ab.eyebrow">/ Sobre mí</p>
       <h2 class="h2 reveal" data-i18n="ab.h2">Creativo <span class="accent-text">de fondo</span></h2>
       <p class="about-text reveal" id="aboutText" data-i18n="ab.text">
-        Utilizo también el Vibecoding para dar soluciones a emprendedores — apoyado en mis
+        Utilizo también el Vibecoding para dar soluciones a emprendedores - apoyado en mis
         otros conocimientos, me abrió un mundo nuevo: crear piezas funcionales que les
         facilitan la rutina.
       </p>
@@ -257,7 +252,7 @@
     <div class="grid-cards grid-cards--behance reveal-group">
       <a class="grid-card reveal" href="https://www.behance.net/gallery/179624189/_socialmedia" data-process="Piezas de redes para Kawasaki Navarro, SYM y UnoMotos, semana a semana. Cada flyer sale en horas, así que armar un buen sistema de plantillas pesó tanto como el diseño." data-process-en="Social media pieces for Kawasaki Navarro, SYM and UnoMotos, week after week. Each flyer ships in hours, so building a solid template system mattered as much as the design itself." target="_blank" rel="noopener">
         <div class="grid-img"><img src="assets/img/behance-socialmedia.jpg" alt="Flyers de redes sociales para Kawasaki Navarro, SYM y UnoMotos" loading="lazy"></div>
-        <h4>_social.media</h4>
+        <h4 data-i18n="t.socialmedia">Redes sociales - Piezas para concesionarias de motos</h4>
         <p data-i18n="proj.socialmedia.idx">Flyers y piezas para redes de Kawasaki Navarro, SYM y UnoMotos.</p>
       </a>
       <a class="grid-card grid-card--video reveal" href="https://www.behance.net/gallery/144928817/Videos_variosae" data-process="Reel de edición para piezas de redes: motion graphics, cortes al ritmo y corrección de color, en After Effects y Premiere." data-process-en="Editing reel for social media pieces: motion graphics, rhythm cuts and color correction, done in After Effects and Premiere." target="_blank" rel="noopener">
@@ -267,27 +262,27 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
           </span>
         </div>
-        <h4>_videos</h4>
+        <h4 data-i18n="t.videos">Videos - Reel de edición y motion</h4>
         <p data-i18n="proj.videos.idx">Reel de edición: motion, cortes y color para piezas de redes.</p>
       </a>
       <a class="grid-card reveal" href="https://www.behance.net/gallery/259862037/_arquigrafia" data-process="Corpóreos para la fachada de Mokba Shopping, vinilos para vidrieras y puertas, y stands 3D para Scooter City, SYM y Teknial. Hecho con Illustrator, Photoshop y Blender." data-process-en="3D signage lettering for the Mokba Shopping storefront, vinyl graphics for windows and doors, and 3D booth designs for Scooter City, SYM and Teknial. Made with Illustrator, Photoshop and Blender." target="_blank" rel="noopener">
         <div class="grid-img"><img src="assets/img/behance-arquigrafia.jpg" alt="Letras corpóreas de Mokba Shopping en la fachada del local" loading="lazy"></div>
-        <h4>_arquigrafía</h4>
+        <h4 data-i18n="t.arquigrafia">Mokba Shopping - Arquigrafía y corpóreos</h4>
         <p data-i18n="proj.arquigrafia">Corpóreos, vinilos y stands 3D.</p>
       </a>
       <a class="grid-card reveal" href="https://www.behance.net/gallery/91902907/Puma-Home_" data-process="Rediseño del home de e-commerce de Puma, hecho en Figma como ejercicio personal. Me interesaba la jerarquía tipográfica y quitar todo lo que sobra." data-process-en="Redesign of the Puma e-commerce homepage, made in Figma as a personal exercise. I was interested in typographic hierarchy and stripping away anything unnecessary." target="_blank" rel="noopener">
         <div class="grid-img"><img src="assets/img/behance-puma.jpg" alt="Concepto de home de e-commerce para Puma" loading="lazy"></div>
-        <h4>Puma Home_</h4>
+        <h4 data-i18n="t.puma">Puma Home - Concepto de e-commerce</h4>
         <p data-i18n="proj.puma.idx">Concepto de home minimalista para e-commerce de indumentaria deportiva.</p>
       </a>
       <a class="grid-card reveal" href="https://www.behance.net/gallery/99131739/Don-Raul-Identidad-y-web" data-process="Identidad de marca completa para una rotisería: isologo, paleta, aplicaciones y una web de pedidos. Quería que se sintiera de barrio y confiable, sin caer en lo genérico." data-process-en="Full brand identity for a rotisería (local deli): logo, palette, applications and an ordering site. I wanted it to feel neighborhood-trustworthy, not generic." target="_blank" rel="noopener">
         <div class="grid-img"><img src="assets/img/behance-donraul.jpg" alt="Branding y web de rotisería Don Raúl" loading="lazy"></div>
-        <h4>Don Raúl</h4>
+        <h4 data-i18n="t.donraul">Don Raúl - Identidad visual y experiencia digital</h4>
         <p data-i18n="proj.donraul.idx">Identidad de marca y web de pedidos para una rotisería.</p>
       </a>
       <a class="grid-card reveal" href="https://www.behance.net/gallery/135656613/Electric_A" data-process="Render 3D en Blender y Cinema 4D para practicar tipografía, materiales e iluminación. Lo hice para mí, no fue un encargo." data-process-en="3D render in Blender and Cinema 4D to practice typography, materials and lighting. I made it for myself, not a client job." target="_blank" rel="noopener">
         <div class="grid-img"><img src="assets/img/behance-electric.jpg" alt="Pieza 3D Electric_A" loading="lazy"></div>
-        <h4>Electric_A</h4>
+        <h4 data-i18n="t.electric">Electric_A - Tipografía e iluminación 3D</h4>
         <p data-i18n="proj.electric.idx">Render 3D para probar tipografía e iluminación.</p>
       </a>    </div>
     <div class="portfolio-sub reveal">
@@ -297,10 +292,10 @@
 
     <div class="featured-grid reveal-group">
       <a class="featured-card reveal" href="https://adsudo1990.github.io/icondigital-portfolio/" data-process="Landing armada en HTML/CSS/JS puro, sin frameworks, para que cargue rápido. Ordené las secciones (qué ofrecen, servicios, contacto) pensando en que el visitante llegue al contacto sin dar vueltas." data-process-en="Landing page built in plain HTML/CSS/JS, no frameworks, for fast loading. I ordered the sections (what they offer, services, contact) so the visitor reaches contact without detours." target="_blank" rel="noopener">
-        <div class="featured-img"><img src="assets/img/icondigital.jpg" alt="Landing de Icon Digital, agencia de marketing" loading="lazy"></div>
+        <div class="featured-img"><img src="assets/img/icondigital.jpg?v=3" alt="Landing de Icon Digital, agencia de marketing" loading="lazy"></div>
         <div class="featured-body">
           <p class="skill-tag" data-i18n="proj.icondigital.tag">Landing de agencia</p>
-          <h3>Icon Digital</h3>
+          <h3 data-i18n="t.icondigital">Icon Digital - Landing para agencia de marketing</h3>
           <p data-i18n="proj.icondigital.featured">Landing completa para una agencia de marketing digital: identidad, textos y el orden de las secciones para llevar al visitante hasta el contacto.</p>
           <p class="stack" data-i18n="proj.icondigital.stack">Diseño Web · UX/UI · Branding</p>
         </div>
@@ -310,7 +305,7 @@
         <div class="featured-img"><img src="assets/img/waldo.jpg" alt="Catálogo de productos 3D de Waldo Deco" loading="lazy"></div>
         <div class="featured-body">
           <p class="skill-tag" data-i18n="proj.waldo.tag">Catálogo 3D + WhatsApp</p>
-          <h3>Waldo Catálogo</h3>
+          <h3 data-i18n="t.waldo">Waldo Deco - Catálogo 3D con pedidos por WhatsApp</h3>
           <p data-i18n="proj.waldo.featured">Catálogo de decoración impresa en 3D con pedidos por WhatsApp. Más de 50 productos, con renders propios.</p>
           <p class="stack" data-i18n="proj.waldo.stack">Diseño Web · 3D · E-commerce</p>
         </div>
@@ -320,17 +315,17 @@
     <div class="grid-cards reveal-group">
       <a class="grid-card reveal" href="https://adsudo1990.github.io/id-agenda/" data-process="Panel interno para el equipo de Icon Digital. Se conecta a un Cloudflare Worker + KV como backend liviano, así no hace falta mantener un servidor propio para algo de uso interno." data-process-en="Internal panel for the Icon Digital team. It connects to a Cloudflare Worker + KV as a lightweight backend, so there is no need to run a full server for something used internally." target="_blank" rel="noopener">
         <div class="grid-img"><img src="assets/img/idagenda.jpg" alt="Panel Mesa de Contenido" loading="lazy"></div>
-        <h4>Mesa de Contenido</h4>
+        <h4 data-i18n="t.mesa">Mesa de Contenido - Panel de gestión para un estudio</h4>
         <p data-i18n="proj.mesacontenido.idx">Panel de gestión de equipo y contenido para el estudio Icon Digital.</p>
       </a>
       <a class="grid-card reveal" href="https://adsudo1990.github.io/tia_pote_links/" data-process="Link-in-bio con catálogo y pedidos por WhatsApp. Quería que cargue al toque desde el feed de Instagram y que entre entero en una pantalla de celular." data-process-en="Link-in-bio with a catalog and WhatsApp ordering. I wanted it to load instantly from the Instagram feed and fit entirely on one phone screen." target="_blank" rel="noopener">
-        <div class="grid-img"><img src="assets/img/tiapote.jpg" alt="Link-in-bio de Tía Pote" loading="lazy"></div>
-        <h4>Tía Pote</h4>
+        <div class="grid-img"><img src="assets/img/tiapote.jpg?v=3" alt="Link-in-bio de Tía Pote" loading="lazy"></div>
+        <h4 data-i18n="t.tiapote">Tía Pote - Link-in-bio para pastelería</h4>
         <p data-i18n="proj.tiapote.idx">Link-in-bio para pastelería moderna: pedidos, consultas y redes en un solo lugar.</p>
       </a>
       <a class="grid-card reveal" href="https://adsudo1990.github.io/ferias-rauch/" data-process="Link-in-bio para una consignataria de hacienda: sucursales, remates y contacto directo. Misma lógica que Tía Pote: liviano, pensado para el celular y sin vueltas." data-process-en="Link-in-bio for a livestock auction house: branches, auctions and direct contact. Same approach as Tía Pote: lightweight, mobile-first, no detours." target="_blank" rel="noopener">
-        <div class="grid-img"><img src="assets/img/feriasrauch.jpg" alt="Link-in-bio de Ferias Rauch" loading="lazy"></div>
-        <h4>Ferias Rauch</h4>
+        <div class="grid-img"><img src="assets/img/feriasrauch.jpg?v=3" alt="Link-in-bio de Ferias Rauch" loading="lazy"></div>
+        <h4 data-i18n="t.feriasrauch">Ferias Rauch - Link-in-bio para consignataria</h4>
         <p data-i18n="proj.feriasrauch.idx">Link-in-bio para consignataria de hacienda: sucursales y contacto directo por WhatsApp.</p>
       </a>
     </div>
@@ -370,44 +365,44 @@
       <div class="timeline-item reveal">
         <div class="timeline-main">
           <h4 data-i18n="ex.job1.title">Diseñador Gráfico y Web Freelance</h4>
-          <p class="timeline-company" data-i18n="ex.job1.company">Trabajo independiente — Workana, Fiverr, contacto directo</p>
+          <p class="timeline-company" data-i18n="ex.job1.company">Trabajo independiente - Workana, Fiverr, contacto directo</p>
         </div>
-        <span class="timeline-date" data-i18n="ex.job1.date">2012 — Presente</span>
+        <span class="timeline-date" data-i18n="ex.job1.date">2012 - Presente</span>
       </div>
       <div class="timeline-item fade-1 reveal">
         <div class="timeline-main">
           <h4 data-i18n="ex.job2.title">Diseñador Gráfico</h4>
           <p class="timeline-company">Kawasaki Navarro</p>
         </div>
-        <span class="timeline-date" data-i18n="ex.job2.date">Jun. 2021 — Ago. 2026</span>
+        <span class="timeline-date" data-i18n="ex.job2.date">Jun. 2021 - Ago. 2026</span>
       </div>
       <div class="timeline-item fade-2 reveal">
         <div class="timeline-main">
           <h4 data-i18n="ex.job3.title">Diseñador Gráfico / Web / UX-UI</h4>
           <p class="timeline-company">UnoMotos</p>
         </div>
-        <span class="timeline-date" data-i18n="ex.job3.date">Ago. 2020 — Ago. 2026</span>
+        <span class="timeline-date" data-i18n="ex.job3.date">Ago. 2020 - Ago. 2026</span>
       </div>
       <div class="timeline-item fade-3 reveal">
         <div class="timeline-main">
           <h4 data-i18n="ex.job4.title">Diseñador Gráfico / Web</h4>
           <p class="timeline-company">Imagic (Imarket Srl.)</p>
         </div>
-        <span class="timeline-date" data-i18n="ex.job4.date">Ago. 2016 — Jul. 2020</span>
+        <span class="timeline-date" data-i18n="ex.job4.date">Ago. 2016 - Jul. 2020</span>
       </div>
       <div class="timeline-item fade-4 reveal">
         <div class="timeline-main">
           <h4 data-i18n="ex.job4.title">Diseñador Gráfico / Web</h4>
           <p class="timeline-company">Overhard Digital</p>
         </div>
-        <span class="timeline-date" data-i18n="ex.job5.date">Dic. 2015 — Jun. 2016</span>
+        <span class="timeline-date" data-i18n="ex.job5.date">Dic. 2015 - Jun. 2016</span>
       </div>
       <div class="timeline-item fade-5 reveal">
         <div class="timeline-main">
           <h4 data-i18n="ex.job4.title">Diseñador Gráfico / Web</h4>
-          <p class="timeline-company" data-i18n="ex.job6.company">SoulFire — pasantía</p>
+          <p class="timeline-company" data-i18n="ex.job6.company">SoulFire - pasantía</p>
         </div>
-        <span class="timeline-date" data-i18n="ex.job6.date">Oct. — Dic. 2015</span>
+        <span class="timeline-date" data-i18n="ex.job6.date">Oct. - Dic. 2015</span>
       </div>
     </div>
 
@@ -419,23 +414,23 @@
       <div class="timeline-item reveal">
         <div class="timeline-main">
           <h4 data-i18n="ed.1.title">Diseñador UX/UI</h4>
-          <p class="timeline-company" data-i18n="ed.1.school">CoderHouse — curso intensivo, 96 h</p>
+          <p class="timeline-company" data-i18n="ed.1.school">CoderHouse - curso intensivo, 96 h</p>
         </div>
         <span class="timeline-date">2019</span>
       </div>
       <div class="timeline-item fade-1 reveal">
         <div class="timeline-main">
           <h4 data-i18n="ed.2.title">Creativo Publicitario</h4>
-          <p class="timeline-company" data-i18n="ed.up.school">Universidad de Palermo — título universitario</p>
+          <p class="timeline-company" data-i18n="ed.up.school">Universidad de Palermo - título universitario</p>
         </div>
-        <span class="timeline-date">2013 — 2014</span>
+        <span class="timeline-date">2013 - 2014</span>
       </div>
       <div class="timeline-item fade-2 reveal">
         <div class="timeline-main">
           <h4 data-i18n="ed.3.title">Diseñador Gráfico</h4>
-          <p class="timeline-company" data-i18n="ed.up.school">Universidad de Palermo — título universitario</p>
+          <p class="timeline-company" data-i18n="ed.up.school">Universidad de Palermo - título universitario</p>
         </div>
-        <span class="timeline-date">2011 — 2013</span>
+        <span class="timeline-date">2011 - 2013</span>
       </div>
     </div>
   </div>
@@ -550,8 +545,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/background.js?v=11"></script>
-<script src="js/i18n.js?v=8"></script>
-<script src="js/main.js?v=21"></script>
+<script src="js/background.js?v=20"></script>
+<script src="js/i18n.js?v=12"></script>
+<script src="js/main.js?v=32"></script>
 </body>
 </html>

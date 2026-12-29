@@ -9,7 +9,7 @@
 // El tile se genera por código (bordes y loop continuos, no se ven costuras).
 // Pesa ~113 KB en WebM; el MP4 queda de respaldo para Safari viejo.
 //
-// Es progresivo como el anterior: con ?motion=off o en tema claro no se
+// Es progresivo como el anterior: con ?motion=off no se
 // dibuja nada y el sitio queda con los fondos sólidos de siempre (reglas
 // .galaxy-active en css/style.css — el nombre quedó de la versión galaxia).
 // Con "reducir movimiento" la onda de luz sigue (las piezas no se desplazan,
@@ -135,7 +135,7 @@
   }
 
   function sync() {
-    const active = !document.hidden && !isLight();
+    const active = !document.hidden;
     if (active && !reelVisible && window.scrollY < fadeEnd) video.play().catch(() => {});
     else video.pause();
     if (active && !raf) raf = requestAnimationFrame(tick);
@@ -143,15 +143,16 @@
   }
 
   function start() {
-    if (isLight()) return;
     canvas.hidden = false;
-    root.classList.add('galaxy-active');
+    // en claro va la misma trama en blanco y negro (ver .trama-light en el CSS)
+    root.classList.toggle('galaxy-active', !isLight());
+    root.classList.toggle('trama-light', isLight());
     resize();
     sync();
   }
   function stop() {
     canvas.hidden = true;
-    root.classList.remove('galaxy-active');
+    root.classList.remove('galaxy-active', 'trama-light');
     sync();
   }
 
@@ -160,7 +161,7 @@
   // en la página y el celular no da abasto), queda el último cuadro dibujado
   // en vez de apagar todo el fondo de golpe
   video.addEventListener('error', () => { if (!drewOnce) stop(); });
-  video.addEventListener('pause', () => { if (!document.hidden && !isLight() && window.scrollY < fadeEnd && !reelVisible) setTimeout(sync, 400); });
+  video.addEventListener('pause', () => { if (!document.hidden && window.scrollY < fadeEnd && !reelVisible) setTimeout(sync, 400); });
   window.addEventListener('scroll', sync, { passive: true });
   window.addEventListener('load', () => { measure(); dirty = true; });
   document.addEventListener('visibilitychange', sync);
@@ -171,7 +172,7 @@
   bodyRo.observe(document.body);
 
   // el tema se cambia con el botón del header (ver main.js)
-  new MutationObserver(() => (isLight() ? stop() : start())).observe(root, {
+  new MutationObserver(start).observe(root, {
     attributes: true,
     attributeFilter: ['data-theme'],
   });

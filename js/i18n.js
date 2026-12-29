@@ -1,5 +1,37 @@
-// Sergio Visgarra — Portfolio: traducción ES/EN
+// Sergio Visgarra - Portfolio: traducción ES/EN
 const I18N_DICT = {
+  't.socialmedia': { es: 'Redes sociales - Piezas para concesionarias de motos', en: 'Social media - Content for motorcycle dealerships' },
+  't.videos': { es: 'Videos - Reel de edición y motion', en: 'Videos - Editing and motion reel' },
+  't.arquigrafia': { es: 'Mokba Shopping - Arquigrafía y corpóreos', en: 'Mokba Shopping - Architectural graphics and 3D signage' },
+  't.puma': { es: 'Puma Home - Concepto de e-commerce', en: 'Puma Home - E-commerce concept' },
+  't.donraul': { es: 'Don Raúl - Identidad visual y experiencia digital', en: 'Don Raúl - Visual identity and digital experience' },
+  't.electric': { es: 'Electric_A - Tipografía e iluminación 3D', en: 'Electric_A - 3D typography and lighting' },
+  't.icondigital': { es: 'Icon Digital - Landing para agencia de marketing', en: 'Icon Digital - Marketing agency landing page' },
+  't.waldo': { es: 'Waldo Deco - Catálogo 3D con pedidos por WhatsApp', en: 'Waldo Deco - 3D catalog with WhatsApp orders' },
+  't.mesa': { es: 'Mesa de Contenido - Panel de gestión para un estudio', en: 'Content Desk - Management panel for a studio' },
+  't.tiapote': { es: 'Tía Pote - Link-in-bio para pastelería', en: 'Tía Pote - Link-in-bio for a bakery' },
+  't.feriasrauch': { es: 'Ferias Rauch - Link-in-bio para consignataria', en: 'Ferias Rauch - Link-in-bio for an auction house' },
+  'h.place': { es: 'Buenos Aires, Argentina<br>Listo para trabajar <span class="accent-text">con vos</span>', en: 'Buenos Aires, Argentina<br>Ready to work <span class="accent-text">with you</span>' },
+  'h.claim': { es: '<strong class="accent-text">Diseño gráfico, web y video</strong> para que tu marca se entienda a primera vista.', en: '<strong class="accent-text">Graphic, web and video design</strong> that makes your brand clear at first glance.' },
+  'a1.name': { es: 'Diseño gráfico', en: 'Graphic design' },
+  'a1.work': { es: 'Kawasaki, SYM y UnoMotos', en: 'Kawasaki, SYM and UnoMotos' },
+  'a1.kind': { es: 'Campaña gráfica y piezas para redes', en: 'Campaign and social media graphics' },
+  'a2.name': { es: 'Diseño web', en: 'Web design' },
+  'a2.work': { es: 'Waldo Deco', en: 'Waldo Deco' },
+  'a2.kind': { es: 'Catálogo digital con pedidos por WhatsApp', en: 'Digital catalog with WhatsApp orders' },
+  'a3.name': { es: 'Motion y video', en: 'Motion and video' },
+  'a3.work': { es: 'Reel de edición', en: 'Editing reel' },
+  'a3.kind': { es: 'Motion, cortes y color', en: 'Motion, cuts and color' },
+  'a4.name': { es: 'UX / UI', en: 'UX / UI' },
+  'a4.work': { es: 'Puma Home', en: 'Puma Home' },
+  'a4.kind': { es: 'Concepto de e-commerce', en: 'E-commerce concept' },
+  'a5.name': { es: 'IA y vibecoding', en: 'AI and vibecoding' },
+  'a5.work': { es: 'Mesa de Contenido', en: 'Content Desk' },
+  'a5.kind': { es: 'Panel de gestión para un estudio', en: 'Management panel for a studio' },
+  'a6.name': { es: 'Diseño 3D', en: '3D design' },
+  'a6.work': { es: 'Electric_A', en: 'Electric_A' },
+  'a6.kind': { es: 'Tipografía e iluminación 3D', en: '3D typography and lighting' },
+  'a.cta': { es: 'Ver proyectos', en: 'View projects' },
   'h.eyebrow': { es: 'Diseñador Digital', en: 'Digital Designer' },
   'h.meta': { es: 'Listo para trabajar <span class="accent-text">con vos</span>', en: 'Ready to work <span class="accent-text">with you</span>' },
   'h.cta.portfolio': { es: 'Ver portfolio', en: 'View portfolio' },
@@ -31,7 +63,7 @@ const I18N_DICT = {
 
   'sk6.tag': { es: 'Proyecto personal', en: 'Personal project' },
   'sk6.title': { es: '06. Diseño 3D', en: '06. 3D Design' },
-  'sk6.desc': { es: 'Modelado y texturizado de personajes, como exploración personal e ingresando de manera autodidacta.', en: 'Character modeling and texturing, as personal exploration — getting into it on my own, self-taught.' },
+  'sk6.desc': { es: 'Modelado y texturizado de personajes, como exploración personal e ingresando de manera autodidacta.', en: 'Character modeling and texturing, as personal exploration - getting into it on my own, self-taught.' },
 
   'sk.visual.role': { es: 'Diseñador Gráfico &amp; Web', en: 'Graphic &amp; Web Designer' },
   'sk.visual.back': { es: 'Trabajemos juntos', en: 'Let’s work together' },
@@ -40,7 +72,7 @@ const I18N_DICT = {
 
   'ab.eyebrow': { es: '/ Sobre mí', en: '/ About me' },
   'ab.h2': { es: 'Creativo <span class="accent-text">de fondo</span>', en: 'A creative <span class="accent-text">at heart</span>' },
-  'ab.text': { es: 'Utilizo también el Vibecoding para dar soluciones a emprendedores — apoyado en mis otros conocimientos, me abrió un mundo nuevo: crear piezas funcionales que les facilitan la rutina.', en: 'I also use Vibecoding to build solutions for entrepreneurs — combined with my other skills, it opened up a whole new world: creating functional pieces that make their day-to-day easier.' },
+  'ab.text': { es: 'Utilizo también el Vibecoding para dar soluciones a emprendedores - apoyado en mis otros conocimientos, me abrió un mundo nuevo: crear piezas funcionales que les facilitan la rutina.', en: 'I also use Vibecoding to build solutions for entrepreneurs - combined with my other skills, it opened up a whole new world: creating functional pieces that make their day-to-day easier.' },
 
   'pf.eyebrow': { es: '/ Proyectos', en: '/ Projects' },
   'pf.h2': { es: 'Trabajo <span class="accent-text">seleccionado</span>', en: 'Selected <span class="accent-text">work</span>' },
@@ -72,8 +104,8 @@ const I18N_DICT = {
   'ed.tag': { es: 'Formación', en: 'Education' },
   'ed.h3': { es: 'Mis estudios', en: 'My studies' },
   'ed.1.title': { es: 'Diseñador UX/UI', en: 'UX/UI Designer' },
-  'ed.1.school': { es: 'CoderHouse — curso intensivo, 96 h', en: 'CoderHouse — intensive course, 96 h' },
-  'ed.up.school': { es: 'Universidad de Palermo — título universitario', en: 'Universidad de Palermo — university degree' },
+  'ed.1.school': { es: 'CoderHouse - curso intensivo, 96 h', en: 'CoderHouse - intensive course, 96 h' },
+  'ed.up.school': { es: 'Universidad de Palermo - título universitario', en: 'Universidad de Palermo - university degree' },
   'ed.2.title': { es: 'Creativo Publicitario', en: 'Advertising Creative' },
   'ed.3.title': { es: 'Diseñador Gráfico', en: 'Graphic Designer' },
   'pf.web.tag': { es: 'Sitios propios', en: 'My own sites' },
@@ -115,20 +147,20 @@ const I18N_DICT = {
   'ex.h2': { es: 'Mi <span class="accent-text">experiencia</span>', en: 'My <span class="accent-text">experience</span>' },
 
   'ex.job1.title': { es: 'Diseñador Gráfico y Web Freelance', en: 'Freelance Graphic &amp; Web Designer' },
-  'ex.job1.company': { es: 'Trabajo independiente — Workana, Fiverr, contacto directo', en: 'Independent work — Workana, Fiverr, direct contact' },
-  'ex.job1.date': { es: '2012 — Presente', en: '2012 — Present' },
+  'ex.job1.company': { es: 'Trabajo independiente - Workana, Fiverr, contacto directo', en: 'Independent work - Workana, Fiverr, direct contact' },
+  'ex.job1.date': { es: '2012 - Presente', en: '2012 - Present' },
 
   'ex.job2.title': { es: 'Diseñador Gráfico', en: 'Graphic Designer' },
-  'ex.job2.date': { es: 'Jun. 2021 — Ago. 2026', en: 'Jun. 2021 — Aug. 2026' },
+  'ex.job2.date': { es: 'Jun. 2021 - Ago. 2026', en: 'Jun. 2021 - Aug. 2026' },
 
   'ex.job3.title': { es: 'Diseñador Gráfico / Web / UX-UI', en: 'Graphic / Web / UX-UI Designer' },
-  'ex.job3.date': { es: 'Ago. 2020 — Ago. 2026', en: 'Aug. 2020 — Aug. 2026' },
+  'ex.job3.date': { es: 'Ago. 2020 - Ago. 2026', en: 'Aug. 2020 - Aug. 2026' },
 
   'ex.job4.title': { es: 'Diseñador Gráfico / Web', en: 'Graphic / Web Designer' },
-  'ex.job4.date': { es: 'Ago. 2016 — Jul. 2020', en: 'Aug. 2016 — Jul. 2020' },
-  'ex.job5.date': { es: 'Dic. 2015 — Jun. 2016', en: 'Dec. 2015 — Jun. 2016' },
-  'ex.job6.company': { es: 'SoulFire — pasantía', en: 'SoulFire — internship' },
-  'ex.job6.date': { es: 'Oct. — Dic. 2015', en: 'Oct. — Dec. 2015' },
+  'ex.job4.date': { es: 'Ago. 2016 - Jul. 2020', en: 'Aug. 2016 - Jul. 2020' },
+  'ex.job5.date': { es: 'Dic. 2015 - Jun. 2016', en: 'Dec. 2015 - Jun. 2016' },
+  'ex.job6.company': { es: 'SoulFire - pasantía', en: 'SoulFire - internship' },
+  'ex.job6.date': { es: 'Oct. - Dic. 2015', en: 'Oct. - Dec. 2015' },
 
   'co.eyebrow': { es: '/ Contacto', en: '/ Contact' },
   'co.h2': { es: 'Trabajemos <span class="accent-text">juntos</span>', en: 'Let’s work <span class="accent-text">together</span>' },
@@ -213,7 +245,7 @@ const I18N_DICT = {
 
   /* Se aplica ya (sin esperar a DOMContentLoaded): este script va al final
      del body, así que todo el HTML ya existe cuando corre. Es importante
-     que corra ANTES que main.js, que se carga justo después — main.js
+     que corra ANTES que main.js, que se carga justo después - main.js
      envuelve frases como "Diseño para generar..." o "Creemos algo juntos."
      palabra por palabra (spans .word) para el efecto de iluminado con el
      scroll. Si este `applyLang` corriera después (como antes, en

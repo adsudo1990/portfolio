@@ -1,4 +1,4 @@
-// Sergio Visgarra — Portfolio
+// Sergio Visgarra - Portfolio
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---- theme toggle (claro/oscuro) ---- */
@@ -86,7 +86,7 @@ if (!flipIn3D && flipCard) flipCard.classList.add('is-flat'); // cross-fade face
 /* "Trabajemos juntos" se arma palabra por palabra igual que .word-reveal,
    pero A MANO: el genérico dispara según la posición del elemento en el
    documento, y esta tarjeta es position:sticky (se queda pegada arriba
-   toda la sección) — con eso, el trigger genérico se cumplía casi al
+   toda la sección) - con eso, el trigger genérico se cumplía casi al
    instante y la frase ya estaba completa mucho antes de que el giro 3D
    llegara a mostrar el dorso. Acá se sincroniza con el mismo scroll que
    mueve el giro (ver flipST más abajo), para que se arme *mientras* se ve. */
@@ -109,7 +109,7 @@ if (backText) {
    .skills-layout en style.css): la tarjeta queda pegada arriba mientras se
    gira a medida que se scrollea TODA la grilla de skills detrás.
    En mobile (`@media max-width:900px`) la tarjeta deja de ser sticky y pasa
-   a ser un bloque más al final de la pila — pero seguía atada al mismo
+   a ser un bloque más al final de la pila - pero seguía atada al mismo
    scrub del alto completo de la grilla, que en mobile es mucho más alta
    (6 tarjetas apiladas). Resultado: para cuando la tarjeta entraba en
    pantalla el progreso de scroll ya estaba muy avanzado, así que aparecía
@@ -117,7 +117,7 @@ if (backText) {
    hacía que un scroll rápido arriba/abajo la dejara visualmente "trabada"
    a medio camino. Fix: en mobile el efecto pasa a ser un cross-fade único
    entre las dos caras, disparado cuando la tarjeta misma entra en
-   pantalla — sin scrub, sin depender de un rango de scroll ajeno. */
+   pantalla - sin scrub, sin depender de un rango de scroll ajeno. */
 const isStickyVisual = window.matchMedia('(min-width: 901px)').matches;
 
 if (animationsEnabled && flipCard && skillsGrid && isStickyVisual) {
@@ -141,7 +141,7 @@ if (animationsEnabled && flipCard && skillsGrid && isStickyVisual) {
     }
   } else {
     /* ---- vanilla fallback: same effect without GSAP ---- */
-    console.warn('[portfolio] GSAP no disponible — usando animaciones en JS puro.');
+    console.warn('[portfolio] GSAP no disponible - usando animaciones en JS puro.');
     let ticking = false;
     const render = () => {
       ticking = false;
@@ -195,7 +195,7 @@ if (animationsEnabled && flipCard && skillsGrid && isStickyVisual) {
 }
 
 /* ===================================================================
-   STATEMENT — words light up one by one as you scroll through the line
+   STATEMENT - words light up one by one as you scroll through the line
    (se aplica a todo .word-reveal, hay más de una frase con este efecto)
    =================================================================== */
 document.querySelectorAll('.word-reveal').forEach((textEl) => {
@@ -248,7 +248,7 @@ document.querySelectorAll('.word-reveal').forEach((textEl) => {
   }
 });
 
-/* NOTA: el desenfoque de los títulos de sección se quitó a pedido —
+/* NOTA: el desenfoque de los títulos de sección se quitó a pedido -
    el único blur que queda es el del dock, hecho en CSS con backdrop-filter. */
 
 /* ---- diagnostic panel (?debug=1) ---- */
@@ -268,7 +268,7 @@ if (params.get('debug') === '1') {
       `ScrollTriggers creados: <b>${st.length}</b><br>` +
       st.map((s, i) => `  [${i}] progreso: ${s.progress.toFixed(2)}`).join('<br>') +
       `<br>scrollY: ${Math.round(window.scrollY)}<br>` +
-      `tarjeta: ${flipCard ? getComputedStyle(flipCard).transform.slice(0, 28) : '—'}`;
+      `tarjeta: ${flipCard ? getComputedStyle(flipCard).transform.slice(0, 28) : '-'}`;
   };
   paint();
   window.addEventListener('scroll', paint, { passive: true });
@@ -302,7 +302,7 @@ if (form) {
     const status = data.get('status');
     const mensaje = data.get('mensaje');
 
-    const subject = `Portfolio — ${status} — ${nombre}`;
+    const subject = `Portfolio - ${status} - ${nombre}`;
     const body =
       `Nombre: ${nombre}\n` +
       `E-mail: ${email}\n` +
@@ -367,3 +367,20 @@ if (projectModal) {
     if (e.key === 'Escape' && !projectModal.hidden) closeModal();
   });
 }
+
+/* ---- áreas de trabajo: acordeón con el trabajo destacado al costado ---- */
+const areas = [...document.querySelectorAll('.area')];
+areas.forEach((area, i) => {
+  area.querySelector('button').addEventListener('click', () => {
+    // otro clic en la categoría abierta la comprime; en escritorio su trabajo queda a la vista
+    const willOpen = !area.classList.contains('is-open');
+    areas.forEach((other) => {
+      const open = other === area && willOpen;
+      other.classList.toggle('is-open', open);
+      other.classList.toggle('is-shown', other === area);
+      other.querySelector('button').setAttribute('aria-expanded', String(open));
+    });
+    document.getElementById('areaNow').textContent = String(i + 1).padStart(2, '0');
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  });
+});

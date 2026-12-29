@@ -35,12 +35,12 @@
 /* ---------- light theme: se activa con [data-theme="light"] en <html>,
    controlado por el toggle del header (ver .theme-toggle / main.js) ---------- */
 :root[data-theme="light"]{
-  --bg:            #F6F7F5;
-  --bg-alt:        #ECEFEC;
+  --bg:            #FBFBFA;
+  --bg-alt:        #F1F3F2;
   --surface:       #FFFFFF;
   --ink:           #14181C;
-  --ink-soft:      #4E555C;
-  --ink-faint:     #868D94;
+  --ink-soft:      #353D45;
+  --ink-faint:     #646C74;
   --line:          #DEE2E4;
   --accent:        #0B8F7D;
   --accent-ink:    #0A7A6A;
@@ -208,71 +208,26 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
 
-/* ---------- hero split: "Sergio — foto — Visgarra" ----------
-   Este bloque va al revés que el resto del archivo (mobile primero, desktop en
-   un min-width). Es a propósito: en mobile es una columna simple con la foto
-   redonda arriba, y en desktop una grilla de 3x3 con posiciones explícitas.
-   Definir el caso simple primero evita tener que deshacer con !important las
-   posiciones de grilla del desktop, que fue justo lo que rompió este layout
-   antes cuando se resolvía con subgrid. */
-.hero-split{
-  display:grid;
-  justify-items:start;
-  text-align:left;
-  row-gap:4px;
-  margin-bottom:36px;
+/* ---------- portada compacta: las áreas de trabajo tienen que verse al entrar ---------- */
+.hero .hero-grid{ display:block; }
+.hero{ padding:40px 0 0; }
+.hero-text{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; column-gap:22px; align-items:center; padding-right:56px; }
+.hero-id{ display:contents; }
+.hero-avatar{ grid-column:1; grid-row:1 / span 2; width:96px; height:96px; border-radius:50%; object-fit:cover; box-shadow:var(--shadow-sm); }
+.hero .hero-name{ grid-column:2; grid-row:1; margin:0; font-size:clamp(2.2rem,4.4vw,3.6rem); line-height:1.05; align-self:end; }
+.hero .hero-role{ grid-column:2; grid-row:2; margin:4px 0 0; font-size:clamp(1.25rem,2.2vw,1.7rem); font-weight:700; color:var(--accent-ink); align-self:start; }
+.hero-place{ grid-column:3; grid-row:1 / span 2; margin:0; text-align:right; font-size:.9rem; line-height:1.5; color:var(--ink-soft); }
+.hero .hero-meta{ grid-column:1 / span 2; grid-row:3; margin:18px 0 0; font-size:1.05rem; }
+.hero .hero-cta{ grid-column:3; grid-row:3; margin-top:18px; gap:10px; justify-content:flex-end; flex-wrap:nowrap; }
+.hero .hero-cta .btn{ padding:12px 18px; white-space:nowrap; }
+@media (max-width:1000px){
+  .hero-text{ grid-template-columns:auto minmax(0,1fr); padding-right:0; }
+  .hero-avatar{ width:72px; height:72px; }
+  .hero-place{ grid-column:1 / -1; grid-row:3; text-align:left; margin-top:14px; }
+  .hero .hero-meta{ grid-column:1 / -1; grid-row:4; margin-top:8px; }
+  .hero .hero-cta{ grid-column:1 / -1; grid-row:5; justify-content:flex-start; flex-wrap:wrap; }
 }
-.hero-name{ margin:0; }
-.hero-place{
-  font-family:var(--font-body);
-  font-size:.95rem;
-  color:var(--ink-soft);
-  margin:10px 0 0;
-}
-/* mobile: foto chica y redonda arriba, nombre debajo */
-.hero-photo{
-  order:-1;
-  width:74px;
-  aspect-ratio:1/1;
-  border-radius:50%;
-  overflow:hidden;
-  margin-bottom:14px;
-  background:var(--surface);
-  box-shadow:var(--shadow-sm);
-}
-/* la imagen es un isotipo geométrico con fondo transparente (no una foto
-   rectangular), así que "contain" evita recortar las puntas del dibujo —
-   con "cover" el círculo/rectángulo redondeado le comía las esquinas */
-.hero-photo img{ width:100%; height:100%; object-fit:contain; display:block; }
-
-@media (min-width: 761px){
-  /* desktop: eyebrow arriba a la izquierda, los dos nombres en la MISMA fila
-     (fila 2) con la foto en el medio ocupando las tres filas, y el lugar
-     debajo de "Visgarra" */
-  .hero-split{
-    grid-template-columns:auto auto auto;
-    grid-template-rows:auto auto auto;
-    justify-content:start;
-    align-items:center;
-    column-gap:clamp(18px, 2.4vw, 34px);
-    row-gap:0;
-  }
-  .hero-eyebrow{ grid-column:1; grid-row:1; margin-bottom:8px; }
-  .hero-name--first{ grid-column:1; grid-row:2; }
-  .hero-photo{
-    grid-column:2;
-    grid-row:1 / span 3;
-    order:0;
-    width:clamp(112px, 12vw, 168px);
-    aspect-ratio:1/1;
-    border-radius:50%;
-    margin-bottom:0;
-    align-self:center;
-    box-shadow:var(--shadow);
-  }
-  .hero-name--last{ grid-column:3; grid-row:2; }
-  .hero-split .hero-place{ grid-column:3; grid-row:3; margin:8px 0 0; }
-}
+@media (max-width:600px){ .hero{ padding-top:124px; } }
 
 /* ===================================================================
    PORTFOLIO SUB-PAGE HEADER
@@ -1125,3 +1080,82 @@ html.galaxy-active .statement-text{
 @media (max-width: 359px){
   .dock-item[data-section="inicio"]{ display:none; }
 }
+
+
+/* ---------- áreas de trabajo en acordeón ---------- */
+.section.areas{ padding-top:44px; }
+.areas-head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:20px; }
+.areas-head .h2{ margin:0; font-size:clamp(1.8rem,3.4vw,2.6rem); }
+.areas-count{ margin:0; font-family:var(--font-head); font-weight:700; font-size:1.15rem; color:var(--accent-ink); }
+.areas-list{ --list:36%; position:relative; min-height:calc((min(100vw, var(--wrap-max, 1140px)) - 48px) * .62 * .6 + 70px); }
+.area{ width:var(--list); border-bottom:1px solid var(--line); }
+.area-head{ margin:0; font-size:1.1rem; }
+.area-head button{ all:unset; box-sizing:border-box; display:flex; align-items:center; gap:16px; width:100%; padding:15px 18px; cursor:pointer; font-family:var(--font-head); font-weight:700; color:var(--ink); }
+.area-head button:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.area-num{ color:var(--ink-faint); min-width:1.6em; }
+.area-chev{ margin-left:auto; width:8px; height:8px; border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.area.is-open{ background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:var(--radius-sm); box-shadow:var(--shadow-sm); }
+.area.is-open .area-num{ color:var(--accent-ink); }
+.area.is-open .area-chev{ transform:rotate(225deg); }
+.area-panel{ display:none; padding:0 18px 18px; }
+.area.is-open .area-panel{ display:block; }
+.area-panel p{ margin:0 0 14px; color:var(--ink-soft); font-size:.95rem; }
+.area-work{ position:absolute; top:0; right:0; width:calc(100% - var(--list) - 28px); display:grid; grid-template-columns:1fr auto; column-gap:12px; color:var(--ink); }
+.area-work img{ grid-column:1 / -1; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:var(--radius-md); display:block; box-shadow:var(--shadow); margin-bottom:12px; }
+.area-work-name{ grid-column:1; font-family:var(--font-head); font-weight:700; font-size:1.5rem; line-height:1.2; }
+.area-work-desc{ grid-column:1; color:var(--ink-soft); }
+.area-arrow{ grid-column:2; grid-row:2 / span 2; align-self:center; font-size:1.6rem; }
+.areas-lead{ margin-top:32px; }
+@media (max-width:800px){
+  .areas-list{ min-height:0; }
+  .area{ width:100%; }
+  .area-work{ position:static; width:100%; margin-top:16px; }
+  .area-work-name{ font-size:1.2rem; }
+}
+/* en escritorio la imagen se ajusta al alto de la ventana: el nombre del trabajo se ve sin scrollear */
+@media (min-width:801px){
+  .area-work img{ aspect-ratio:auto; height:clamp(250px, calc(100vh - 468px), 440px); }
+}
+
+/* ---------- tema claro: la misma trama en blanco y negro, muy tenue ---------- */
+html.trama-light #galaxyCanvas{ filter:grayscale(1) brightness(5); opacity:.12; }
+html.trama-light .hero,
+html.trama-light .section,
+html.trama-light .section-alt,
+html.trama-light .statement{ background:transparent; }
+html.trama-light .hero-bg{ display:none; }
+
+/* ---------- ajustes: pastillas, acordeón, frases, tarjetas ---------- */
+.tool-list li{ background:var(--accent-ink); color:#fff; }
+:root:not([data-theme="light"]) .tool-list li{ background:var(--accent); color:#06211d; text-shadow:none; }
+.area-panel{ display:none; }
+.area.is-shown .area-panel{ display:block; }
+.area:not(.is-open) .area-panel{ padding:0; }
+.area:not(.is-open) .area-panel > p,
+.area:not(.is-open) .area-panel > .tool-list{ display:none; }
+.area-work img{ border:1px solid var(--line); }
+.area-cta{ grid-column:2; grid-row:2 / span 2; align-self:center; padding:10px 18px; border-radius:999px; background:var(--accent-ink); color:#fff; font-weight:600; font-size:.9rem; white-space:nowrap; }
+:root:not([data-theme="light"]) .area-cta{ background:var(--accent); color:#06211d; text-shadow:none; }
+@media (max-width:800px){ .area:not(.is-open) .area-panel{ display:none; } }
+.statement, .statement--cta{ padding:28px 0; }
+.dock-item{ white-space:nowrap; }
+html.trama-light .section:not(#skills) > .wrap{
+  background:var(--surface); border:1px solid #DDE1E4; border-radius:var(--radius-lg);
+  padding:48px clamp(20px,4vw,64px); box-shadow:var(--shadow-sm);
+}
+html.trama-light .section:not(#skills){ padding-top:28px; padding-bottom:28px; }
+
+.hero .hero-meta strong{ font-weight:700; }
+:root[data-theme="light"] .hero .btn-outline{ background:#F2F2F2; }
+.hero-avatar{ border:1px solid #DDE1E4; background:#fff; }
+/* hover verde/cyan en Contactar y Descargar CV; botones de tema e idioma claros con borde */
+:root[data-theme="light"] .hero .btn-outline:hover,
+.hero .btn-outline:hover{ background:var(--accent-ink); border-color:var(--accent-ink); color:#fff; }
+:root:not([data-theme="light"]) .hero .btn-outline:hover{ background:var(--accent); border-color:var(--accent); color:#06211d; text-shadow:none; }
+.theme-toggle, .lang-toggle,
+:root[data-theme="light"] .theme-toggle, :root[data-theme="light"] .lang-toggle{
+  background:#F2F2F2; border:1px solid #0B8F7D; color:#0A7A6A; text-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+.theme-toggle:hover, .lang-toggle:hover,
+:root[data-theme="light"] .theme-toggle:hover, :root[data-theme="light"] .lang-toggle:hover{ background:#0A7A6A; color:#fff; }
+html.trama-light .page-header{ background:transparent; }
