@@ -1159,3 +1159,8 @@ html.trama-light .section:not(#skills){ padding-top:28px; padding-bottom:28px; }
 .theme-toggle:hover, .lang-toggle:hover,
 :root[data-theme="light"] .theme-toggle:hover, :root[data-theme="light"] .lang-toggle:hover{ background:#0A7A6A; color:#fff; }
 html.trama-light .page-header{ background:transparent; }
+/* sin el velo de la portada en ningún tema */
+.hero-bg{ display:none; }
+/* "Hace 14 años..." centrado, destacado y con aire */
+.areas-lead{ max-width:900px; margin:72px auto 24px; text-align:center; }
+.areas-lead strong{ font-weight:700; }

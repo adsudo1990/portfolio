@@ -40,7 +40,7 @@ const I18N_DICT = {
 
   'sk.eyebrow': { es: '/ Lo que hago', en: '/ What I do' },
   'sk.h2': { es: 'Áreas <span class="accent-text">de trabajo</span>', en: 'Areas <span class="accent-text">of work</span>' },
-  'sk.lead': { es: 'Hace 14 años empecé en el mundo del diseño. Me gusta tomar un concepto y comunicarlo de distintas maneras creativas.', en: 'I started out in design 14 years ago. I like taking a concept and communicating it in different creative ways.' },
+  'sk.lead': { es: '<strong class="accent-text">Hace 14 años empecé en el mundo del diseño.</strong> Tomar un concepto y comunicarlo de distintas maneras creativas.', en: '<strong class="accent-text">I started out in design 14 years ago.</strong> Taking a concept and communicating it in different creative ways.' },
 
   'sk1.tag': { es: 'Punto de venta &amp; comunicación', en: 'Point of sale &amp; communication' },
   'sk1.title': { es: '01. Diseño Gráfico', en: '01. Graphic Design' },

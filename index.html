@@ -7,7 +7,7 @@
      tema por defecto medio segundo); sin nada guardado se queda en oscuro,
      que es la identidad original del sitio */
   try {
-    if (localStorage.getItem('theme') !== 'dark') {
+    if (sessionStorage.getItem('theme') !== 'dark') {
       document.documentElement.setAttribute('data-theme', 'light');
     }
   } catch (e) {}
@@ -68,7 +68,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Crete+Round&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=71">
+<link rel="stylesheet" href="css/style.css?v=73">
 <noscript><style>.reveal{ opacity:1 !important; transform:none !important; }</style></noscript>
 </head>
 <body>
@@ -199,7 +199,7 @@
         </div>
       </div>
     </div>
-    <p class="lead areas-lead" data-i18n="sk.lead">Hace 14 años empecé en el mundo del diseño. Me gusta tomar un concepto y comunicarlo de distintas maneras creativas.</p>
+    <p class="lead areas-lead" data-i18n="sk.lead"><strong class="accent-text">Hace 14 años empecé en el mundo del diseño.</strong> Tomar un concepto y comunicarlo de distintas maneras creativas.</p>
   </div>
 </section>
 
@@ -546,7 +546,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/background.js?v=20"></script>
-<script src="js/i18n.js?v=12"></script>
-<script src="js/main.js?v=32"></script>
+<script src="js/i18n.js?v=13"></script>
+<script src="js/main.js?v=33"></script>
 </body>
 </html>

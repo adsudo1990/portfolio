@@ -17,7 +17,7 @@ if (themeToggle) {
     } else {
       root.removeAttribute('data-theme');
     }
-    try { localStorage.setItem('theme', goingLight ? 'light' : 'dark'); } catch (e) {}
+    try { sessionStorage.setItem('theme', goingLight ? 'light' : 'dark'); } catch (e) {}
     syncLabel();
   });
 }
