@@ -1105,7 +1105,6 @@ html.galaxy-active .statement-text{
 .area-work-name{ grid-column:1; font-family:var(--font-head); font-weight:700; font-size:1.5rem; line-height:1.2; }
 .area-work-desc{ grid-column:1; color:var(--ink-soft); }
 .area-arrow{ grid-column:2; grid-row:2 / span 2; align-self:center; font-size:1.6rem; }
-.areas-lead{ margin-top:32px; }
 @media (max-width:800px){
   .areas-list{ min-height:0; }
   .area{ width:100%; }
@@ -1162,5 +1161,3 @@ html.trama-light .page-header{ background:transparent; }
 /* sin el velo de la portada en ningún tema */
 .hero-bg{ display:none; }
 /* "Hace 14 años..." centrado, destacado y con aire */
-.areas-lead{ max-width:900px; margin:72px auto 24px; text-align:center; }
-.areas-lead strong{ font-weight:700; }
